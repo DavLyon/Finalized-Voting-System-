@@ -1,0 +1,16 @@
+{
+  "builds": [
+    { "src": "*.php",       "use": "vercel-php@0.6.0" },
+    { "src": "admin/*.php", "use": "vercel-php@0.6.0" }
+  ],
+  "routes": [
+    { "src": "/assets/(.*)",  "dest": "/assets/$1" },
+    { "src": "/uploads/(.*)", "dest": "/uploads/$1" },
+    { "src": "/admin/([^/]+\\.php)(.*)", "dest": "/admin/$1$2" },
+    { "src": "/admin",        "dest": "/admin/index.php" },
+    { "src": "/admin/",       "dest": "/admin/index.php" },
+    { "src": "/([^/]+\\.php)(.*)", "dest": "/$1$2" },
+    { "src": "/",             "dest": "/index.php" },
+    { "src": "/(.*)",         "dest": "/index.php" }
+  ]
+}
